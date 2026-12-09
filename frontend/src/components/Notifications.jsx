@@ -10,16 +10,22 @@ export default function Notifications() {
 
   useEffect(() => {
     let socket;
-    api.get('/notifications')
-      .then(setItems)
-      .catch(() => {})
-      .then(() => {
-        const token = localStorage.getItem('accessToken');
-        if (!token) return;
+    const fetchNotes = () => api.get('/notifications').then(setItems).catch(() => {});
+    fetchNotes();
+    const timer = setInterval(fetchNotes, 15000);
+
+    // Use live Socket.IO when talking to a local persistent server
+    if (BASE.includes('localhost')) {
+      const token = localStorage.getItem('accessToken');
+      if (token) {
         socket = io(BASE, { auth: { token } });
         socket.on('notification', (n) => setItems((old) => [n, ...old]));
-      });
-    return () => socket && socket.disconnect();
+      }
+    }
+    return () => {
+      clearInterval(timer);
+      if (socket) socket.disconnect();
+    };
   }, []);
 
   // Close dropdown on outside click or Escape key

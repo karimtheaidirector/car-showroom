@@ -59,7 +59,7 @@ const carSchema = z.object({
   mileage: z.coerce.number().int().min(0).default(0),
   color: z.string().max(50).default(''),
   description: z.string().max(2000).default(''),
-  imageUrl: z.string().max(500).default(''),
+  imageUrl: z.string().max(1000000).default(''),
   status: z.enum(['available', 'reserved', 'sold']).default('available'),
 });
 

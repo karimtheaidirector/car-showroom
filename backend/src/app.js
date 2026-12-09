@@ -7,13 +7,14 @@ const config = require('./config');
 const pool = require('./db');
 const sanitize = require('./middleware/sanitize');
 const errorHandler = require('./middleware/errorHandler');
+const { expireOldTestDrives } = require('./jobs');
 
 const app = express();
 const inTests = process.env.NODE_ENV === 'test';
 
 // Allow uploaded car photos on this API origin to be rendered by the frontend origin
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(cors({ origin: config.clientUrl.split(',') })); // only our frontend may call the API
+app.use(cors({ origin: config.clientUrl.split(',').map((s) => s.trim()) })); // only our frontend may call the API
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, skip: () => inTests })); // 300 requests / 15 min / IP
 app.use('/api/v1/uploads', require('./routes/uploads'));
@@ -28,6 +29,15 @@ app.get('/api/health', async (req, res) => {
   } catch {
     res.status(503).json({ status: 'error', database: 'down' });
   }
+});
+
+// Scheduled cleanup endpoint (called hourly by Vercel Schedules in production)
+app.get('/api/cron/expire-test-drives', async (req, res) => {
+  if (process.env.CRON_SECRET && req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  const cancelled = await expireOldTestDrives();
+  res.json({ cancelled });
 });
 
 // Stricter limit on login/register to slow down password guessing

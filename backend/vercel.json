@@ -1,0 +1,9 @@
+{
+  "schedules": {
+    "expire-test-drives": {
+      "schedule": "0 * * * *",
+      "path": "/api/cron/expire-test-drives",
+      "requestMethod": "GET"
+    }
+  }
+}
