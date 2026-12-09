@@ -2,8 +2,8 @@
 
 A full-stack car showroom website built for our Level 3 Web Engineering Capstone Project. Customers browse and filter cars, save favorites, book test drives, place orders, and use an AI assistant (for car recommendations, FAQs, and opening support tickets). Staff manage vehicles (with photo URL or upload), handle bookings/orders, and reply to support requests. Admin accesses analytics and manages user roles.
 
-- **Live frontend:** `https://YOUR-APP.vercel.app` *(fill after deploying)*
-- **Live backend / health check:** `https://YOUR-API.onrender.com/api/health` *(fill after deploying)*
+- **Live frontend:** `https://car-showroom-ten-opal.vercel.app`
+- **Live backend / health check:** `https://car-showroom-api-pi.vercel.app/api/health`
 - **Repository:** `https://github.com/karimtheaidirector/car-showroom`
 
 ## Team Members & Assigned Roles
