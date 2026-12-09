@@ -4,7 +4,7 @@ A full-stack car showroom website built for our Level 3 Web Engineering Capstone
 
 - **Live frontend:** `https://YOUR-APP.vercel.app` *(fill after deploying)*
 - **Live backend / health check:** `https://YOUR-API.onrender.com/api/health` *(fill after deploying)*
-- **Repository:** `https://github.com/karimtheaidirector/cars-showroom`
+- **Repository:** `https://github.com/karimtheaidirector/car-showroom`
 
 ## Team Members & Assigned Roles
 
