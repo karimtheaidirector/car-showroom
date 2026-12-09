@@ -1,0 +1,6 @@
+node_modules
+dist
+.env
+.vercel
+Team_Tasks_Breakdown.pdf
+Complete_Code_Guide_By_Member.pdf
