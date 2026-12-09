@@ -1,5 +1,5 @@
-# Runs on every push: tests the backend, builds the frontend, and (on main) triggers deployment
-name: CI/CD
+# Runs on every push/PR: tests the backend and builds the frontend (Vercel deploys automatically from GitHub)
+name: CI
 
 on:
   push:
@@ -35,13 +35,3 @@ jobs:
         run: |
           npm ci
           npm run build
-
-  deploy:
-    needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      # Backend: Render deploy hook (add RENDER_DEPLOY_HOOK in GitHub > Settings > Secrets).
-      # Frontend: Vercel deploys automatically when connected to the GitHub repo.
-      - name: Deploy backend to Render
-        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
